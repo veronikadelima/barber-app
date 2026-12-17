@@ -1,10 +1,21 @@
 from fastapi import FastAPI
 
+from app.core.exception_handlers import register_exception_handlers
+from app.identity.users.router import router as user_router
+
 
 app = FastAPI(
     title="Barber App API",
     description="API para gerenciamento de barbearia.",
     version="0.1.0",
+)
+
+
+register_exception_handlers(app)
+
+app.include_router(
+    user_router,
+    prefix="/api/v1",
 )
 
 
