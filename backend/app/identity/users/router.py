@@ -2,6 +2,7 @@ from uuid import UUID
 
 from fastapi import APIRouter, Depends, Response, status
 
+from app.identity.auth.dependencies import get_current_user
 from app.identity.users.dependencies import get_user_service
 from app.identity.users.schema import (
     UserCreate,
@@ -14,6 +15,7 @@ from app.identity.users.service import UserService
 router = APIRouter(
     prefix="/users",
     tags=["Users"],
+    dependencies=[Depends(get_current_user)],
 )
 
 

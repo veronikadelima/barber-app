@@ -33,9 +33,16 @@ async def app_exception_handler(
         else "Internal server error"
     )
 
+    headers = (
+        {"WWW-Authenticate": "Bearer"}
+        if status_code == 401
+        else None
+    )
+
     return JSONResponse(
         status_code=status_code,
         content={"detail": detail},
+        headers=headers,
     )
 
 
