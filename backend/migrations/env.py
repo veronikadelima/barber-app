@@ -7,6 +7,7 @@ from alembic import context
 
 from app.core.config import settings
 from app.database.base import Base
+from app.identity.customers.model import Customer
 from app.identity.users.model import User
 from app.catalog.services.model import Service
 

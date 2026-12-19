@@ -3,6 +3,7 @@ from fastapi import FastAPI
 from app.catalog.services.router import router as service_router
 from app.core.exception_handlers import register_exception_handlers
 from app.identity.auth.router import router as auth_router
+from app.identity.customers.router import router as customer_router
 from app.identity.users.router import router as user_router
 
 
@@ -16,8 +17,10 @@ app = FastAPI(
 register_exception_handlers(app)
 
 app.include_router(auth_router, prefix="/api/v1")
+app.include_router(customer_router, prefix="/api/v1")
 app.include_router(service_router, prefix="/api/v1")
 app.include_router(user_router, prefix="/api/v1")
+
 
 @app.get("/health", tags=["Health"])
 def health_check():
