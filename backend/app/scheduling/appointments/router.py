@@ -13,6 +13,7 @@ from app.scheduling.appointments.schema import (
     AppointmentCreate,
     AppointmentResponse,
     AppointmentCancelByPhone,
+    AppointmentBooking,
 )
 
 
@@ -39,6 +40,17 @@ def create_appointment(
     service: AppointmentService = Depends(get_appointment_service),
 ):
     return service.create(data)
+
+@router.post(
+    "/book",
+    response_model=AppointmentResponse,
+    status_code=status.HTTP_201_CREATED,
+)
+def book_appointment(
+    data: AppointmentBooking,
+    service: AppointmentService = Depends(get_appointment_service),
+):
+    return service.book(data)
 
 @router.get(
     "/",

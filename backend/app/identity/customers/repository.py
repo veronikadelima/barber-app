@@ -36,10 +36,23 @@ class CustomerRepository:
 
         return self.db.scalar(statement)
 
-    def get_by_email(self, email: str) -> Customer | None:
+    def get_by_email(
+        self,
+        email: str,
+        *,
+        for_update: bool = False,
+    ) -> Customer | None:
+
         statement = select(Customer).where(
             Customer.email == email
         )
+
+        if for_update:
+            statement = (
+                statement
+                .with_for_update()
+                .execution_options(populate_existing=True)
+            )
 
         return self.db.scalar(statement)
 

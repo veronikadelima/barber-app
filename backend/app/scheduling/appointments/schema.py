@@ -4,6 +4,7 @@ from uuid import UUID
 
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
 
+from app.identity.customers.schema import CustomerCreate
 from app.scheduling.appointments.model import (
     AppointmentSource,
     AppointmentStatus,
@@ -42,3 +43,10 @@ class AppointmentCancelByPhone(BaseModel):
     )
 
     start_at: AwareDatetime
+
+
+class AppointmentBooking(BaseModel):
+    customer: CustomerCreate
+    service_id: UUID
+    start_at: AwareDatetime
+    notes: str | None = None
