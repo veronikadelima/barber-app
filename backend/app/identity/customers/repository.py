@@ -17,10 +17,22 @@ class CustomerRepository:
 
         return customer
 
-    def get_by_id(self, customer_id: UUID) -> Customer | None:
+    def get_by_id(
+        self,
+        customer_id: UUID,
+        *,
+        for_update: bool = False,
+    ) -> Customer | None:
         statement = select(Customer).where(
             Customer.id == customer_id
         )
+
+        if for_update:
+            statement = (
+                statement
+                .with_for_update()
+                .execution_options(populate_existing=True)
+            )
 
         return self.db.scalar(statement)
 

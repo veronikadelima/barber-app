@@ -10,6 +10,7 @@ from app.database.base import Base
 from app.catalog.services.model import Service
 from app.identity.customers.model import Customer
 from app.identity.users.model import User
+from app.scheduling.appointments.model import Appointment
 from app.scheduling.business_hours.model import BusinessHours
 
 config = context.config

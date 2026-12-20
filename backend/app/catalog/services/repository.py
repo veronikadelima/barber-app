@@ -17,10 +17,22 @@ class ServiceRepository:
 
         return service
 
-    def get_by_id(self, service_id: UUID) -> Service | None:
+    def get_by_id(
+        self,
+        service_id: UUID,
+        *,
+        for_update: bool = False,
+    ) -> Service | None:
         statement = select(Service).where(
             Service.id == service_id
         )
+
+        if for_update:
+            statement = (
+                statement
+                .with_for_update()
+                .execution_options(populate_existing=True)
+            )
 
         return self.db.scalar(statement)
 
