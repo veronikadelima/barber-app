@@ -26,11 +26,13 @@ services:
     restart: unless-stopped
     command: ["sh", "-c", "alembic upgrade head && exec uvicorn app.main:app --host 0.0.0.0 --port 8000"]
     ports:
-      - "127.0.0.1:8102:8000"
+      - "127.0.0.1:8103:8000"
   frontend:
     build:
       context: ./frontend
       dockerfile: Dockerfile.prod
+      args:
+        NEXT_PUBLIC_BASE_PATH: ${NEXT_PUBLIC_BASE_PATH:-}
     environment:
       API_URL: http://backend:8000/api/v1
       APP_ORIGIN: ${APP_ORIGIN:?Informe a origem HTTPS do painel}
@@ -38,6 +40,6 @@ services:
       - backend
     restart: unless-stopped
     ports:
-      - "127.0.0.1:3102:3000"
+      - "127.0.0.1:3103:3000"
 volumes:
   data:

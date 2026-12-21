@@ -37,12 +37,13 @@ async function request<T>(
   method = "GET",
   data?: unknown,
 ): Promise<T> {
-  const response = await fetch("/api/admin/" + path, {
+  const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
+  const response = await fetch(base + "/api/admin/" + path, {
     method,
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(data),
   });
-  if (response.status === 401) window.location.replace("/login");
+  if (response.status === 401) window.location.replace(base + "/login");
   if (!response.ok) {
     const error = await response.json().catch(() => null);
     throw new Error(error?.message || "Não foi possível concluir a operação.");

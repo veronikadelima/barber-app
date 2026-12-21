@@ -8,7 +8,7 @@ export async function login(
   let response: Response;
 
   try {
-    response = await fetch("/api/auth/login", {
+    response = await fetch((process.env.NEXT_PUBLIC_BASE_PATH || "") + "/api/auth/login", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

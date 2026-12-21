@@ -3,6 +3,8 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm ci
 COPY . .
+ARG NEXT_PUBLIC_BASE_PATH=""
+ENV RAYON_NUM_THREADS=1
 RUN API_URL=http://backend:8000/api/v1 APP_ORIGIN=https://localhost npm run build
 RUN npm prune --omit=dev
 

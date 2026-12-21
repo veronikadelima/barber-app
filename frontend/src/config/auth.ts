@@ -7,6 +7,6 @@ export const authConfig = {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
-    path: "/",
+    path: process.env.NEXT_PUBLIC_BASE_PATH || "/",
   },
 } as const;

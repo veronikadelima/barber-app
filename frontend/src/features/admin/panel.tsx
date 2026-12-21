@@ -29,9 +29,10 @@ export function Panel({ name, userId }: { name: string; userId: string }) {
   const [section, setSection] = useState<Resource | "agenda">("agenda");
   async function logout() {
     try {
-      const response = await fetch("/api/auth/logout", { method: "POST" });
+      const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
+      const response = await fetch(base + "/api/auth/logout", { method: "POST" });
       if (!response.ok) throw new Error();
-      window.location.replace("/login");
+      window.location.replace(base + "/login");
     } catch {
       toast.error("Não foi possível sair. Tente novamente.");
     }
