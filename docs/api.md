@@ -712,6 +712,8 @@ Nesse cenário, a interface consumidora deverá consultar novamente a disponibil
 
 ## 14. Integração com frontend e chatbot
 
+Consulte o [guia do chatbot](chatbot.md) para configurar a chave e testar as cinco operações.
+
 A API disponibiliza os recursos necessários para futuras interfaces administrativas e integrações de atendimento.
 
 As interfaces consumidoras devem:

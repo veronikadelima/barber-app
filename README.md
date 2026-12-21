@@ -1,6 +1,10 @@
 # Barber App
 
-API REST para gerenciamento de barbearia, desenvolvida como projeto acadêmico, com arquitetura modular, orientação a objetos e preparação para futuras integrações.
+[Guia de integração do chatbot para a aula](docs/chatbot.md)
+
+Projeto acadêmico de gestão de barbearia com painel administrativo em Next.js, API REST em FastAPI e PostgreSQL.
+
+Após configurar o banco e criar o primeiro administrador, abra o [painel local](http://localhost:3000/login). Cadastre um serviço e configure o expediente antes de criar a primeira reserva. Consulte também o [guia de publicação](docs/publicacao.md).
 
 ## Objetivo
 
@@ -222,9 +226,9 @@ O gerenciamento individual de barbeiros, múltiplas unidades, pagamentos, estoqu
 | Disponibilidade | Implementada |
 | Bootstrap administrativo | Implementado |
 | Testes manuais | Realizados |
-| Testes automatizados | Planejados |
-| Frontend | Planejado |
-| Integração com chatbot | Futura |
+| Testes automatizados | Fluxo da API do chatbot |
+| Frontend | Painel administrativo implementado |
+| Integração com chatbot | API pronta para conectar ao bot |
 
 ## Desenvolvimento
 

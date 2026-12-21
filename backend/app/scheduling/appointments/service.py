@@ -351,10 +351,18 @@ class AppointmentService:
             self.db.rollback()
             raise
 
+    def get_future_by_contact(self, email: str, phone_number: str) -> list[Appointment]:
+        customer = self.customer_repository.get_by_email(email)
+        if customer is None or customer.phone_number != phone_number:
+            return []
+        return self.get_future(customer_id=customer.id)
+
     def cancel_by_phone(
         self,
         phone_number: str,
         start_at: datetime,
+        *,
+        email: str | None = None,
     ) -> Appointment:
         try:
             self.repository.acquire_write_lock()
@@ -364,6 +372,7 @@ class AppointmentService:
             appointment = self.repository.get_by_phone_and_start_at(
                 phone_number,
                 start_at,
+                email=email,
             )
 
             if appointment is None:

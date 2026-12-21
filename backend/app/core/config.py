@@ -3,6 +3,7 @@ from sqlalchemy.engine import URL
 
 
 class Settings(BaseSettings):
+    CHATBOT_API_KEY: str = ""
     POSTGRES_USER: str
     POSTGRES_PASSWORD: str
     POSTGRES_DB: str

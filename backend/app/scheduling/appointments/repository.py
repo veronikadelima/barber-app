@@ -112,6 +112,8 @@ class AppointmentRepository:
         self,
         phone_number: str,
         start_at: datetime,
+        *,
+        email: str | None = None,
     ) -> Appointment | None:
         statement = (
             select(Appointment)
@@ -128,6 +130,8 @@ class AppointmentRepository:
             .execution_options(populate_existing=True)
         )
 
+        if email is not None:
+            statement = statement.where(Customer.email == email)
         return self.db.execute(statement).scalar_one_or_none()
 
     def get_overlapping(
